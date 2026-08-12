@@ -1,0 +1,716 @@
+/* =====================================
+BIRTHDAY PROTOCOL - RY EDITION
+STYLE.CSS PART 1
+===================================== */
+
+:root{
+--bg:#06120d;
+--bg2:#0b1f17;
+--gold:#d4af37;
+--gold-light:#f0d87a;
+--emerald:#0f5132;
+--white:#f8f8f8;
+--glass:rgba(255,255,255,0.08);
+--border:rgba(212,175,55,0.35);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:
+radial-gradient(circle at top,
+#103f2b 0%,
+#08140f 40%,
+#030706 100%);
+color:var(--white);
+overflow:hidden;
+min-height:100vh;
+}
+
+/* ==========================
+PARTICLES BACKGROUND
+========================== */
+
+#particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+
+#particles::before,
+#particles::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(var(--gold) 1px, transparent 1px),
+radial-gradient(var(--gold-light) 1px, transparent 1px);
+background-size:120px 120px;
+opacity:.15;
+animation:floatStars 18s linear infinite;
+}
+
+#particles::after{
+animation-duration:30s;
+opacity:.08;
+}
+
+@keyframes floatStars{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120px);
+}
+}
+
+/* ==========================
+PAGE SYSTEM
+========================== */
+
+.page{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+padding:30px;
+z-index:5;
+}
+
+.page.active{
+display:flex;
+animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ==========================
+GLASS CARD
+========================== */
+
+.glass-card{
+width:min(900px,95%);
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:28px;
+padding:40px;
+text-align:center;
+backdrop-filter:blur(14px);
+box-shadow:
+0 0 40px rgba(0,0,0,.45),
+0 0 30px rgba(212,175,55,.08);
+}
+
+.main-title{
+font-family:'Cinzel',serif;
+font-size:4rem;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.subtitle{
+letter-spacing:6px;
+text-transform:uppercase;
+color:#d8d8d8;
+margin-bottom:35px;
+}
+
+h2{
+font-family:'Cinzel',serif;
+color:var(--gold);
+margin-bottom:18px;
+font-size:2rem;
+}
+
+.success{
+color:#7df2a4;
+font-weight:600;
+}
+
+.protocol p{
+margin:12px 0;
+font-size:1.05rem;
+}
+
+/* ==========================
+BUTTONS
+========================== */
+
+.luxury-btn{
+margin-top:25px;
+border:none;
+cursor:pointer;
+padding:14px 28px;
+border-radius:999px;
+font-size:1rem;
+font-weight:600;
+background:linear-gradient(
+135deg,
+var(--gold),
+var(--gold-light));
+color:#111;
+transition:.25s;
+}
+
+.luxury-btn:hover{
+transform:translateY(-3px) scale(1.03);
+box-shadow:
+0 0 18px rgba(212,175,55,.5);
+}
+
+.choice-area{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+justify-content:center;
+margin-top:20px;
+}
+
+.question{
+font-size:1.2rem;
+margin-top:15px;
+}
+
+.hidden{
+display:none;
+}
+
+/* ==========================
+RESPONSE TEXT
+========================== */
+
+#questionResponse{
+margin-top:25px;
+font-size:1.1rem;
+color:var(--gold-light);
+min-height:30px;
+}
+
+/* =====================================
+STYLE.CSS PART 2
+GIFT HUNT + CAKE + ACHIEVEMENTS
+===================================== */
+
+/* ==========================
+GIFT HUNT
+========================== */
+
+.gift-grid{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.gift{
+font-size:4rem;
+cursor:pointer;
+user-select:none;
+transition:.25s;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(212,175,55,.15);
+border-radius:20px;
+padding:25px;
+}
+
+.gift:hover{
+transform:translateY(-8px) scale(1.05);
+box-shadow:
+0 0 20px rgba(212,175,55,.25);
+}
+
+.gift.opened{
+opacity:.55;
+pointer-events:none;
+}
+
+#giftResult{
+margin-top:25px;
+min-height:80px;
+font-size:1.15rem;
+color:var(--gold-light);
+line-height:1.8;
+}
+
+/* ==========================
+CAKE SECTION
+========================== */
+
+.warning{
+color:#ffcf78;
+margin-bottom:20px;
+}
+
+.mic-text{
+margin-top:10px;
+opacity:.85;
+}
+
+.cake{
+margin:30px auto;
+width:260px;
+position:relative;
+}
+
+.candles{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-bottom:-5px;
+}
+
+.candle{
+width:14px;
+height:70px;
+border-radius:8px;
+background:
+repeating-linear-gradient(
+45deg,
+#ffffff,
+#ffffff 6px,
+#d94d4d 6px,
+#d94d4d 12px
+);
+position:relative;
+}
+
+.flame{
+width:18px;
+height:26px;
+background:gold;
+border-radius:50% 50% 50% 50%;
+position:absolute;
+top:-22px;
+left:50%;
+transform:translateX(-50%);
+box-shadow:
+0 0 15px gold,
+0 0 30px orange;
+animation:flicker .15s infinite alternate;
+}
+
+.flame.out{
+opacity:0;
+}
+
+@keyframes flicker{
+
+
+from{
+    transform:
+    translateX(-50%)
+    scale(1);
+}
+
+to{
+    transform:
+    translateX(-50%)
+    scale(1.15);
+}
+
+
+}
+
+.cake-body{
+width:260px;
+height:130px;
+border-radius:16px;
+background:
+linear-gradient(
+to bottom,
+#f6d3a8,
+#e8b57d
+);
+position:relative;
+overflow:hidden;
+}
+
+.cake-body::before{
+content:"";
+position:absolute;
+top:25px;
+left:0;
+right:0;
+height:18px;
+background:#fff4e7;
+}
+
+.cake-body::after{
+content:"";
+position:absolute;
+top:65px;
+left:0;
+right:0;
+height:18px;
+background:#fff4e7;
+}
+
+/* ==========================
+MICROPHONE STATUS
+========================== */
+
+#micStatus{
+margin-top:18px;
+min-height:30px;
+color:var(--gold-light);
+font-weight:500;
+}
+
+/* ==========================
+ACHIEVEMENTS
+========================== */
+
+.achievement{
+width:min(500px,100%);
+margin:15px auto;
+padding:18px;
+border-radius:16px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(212,175,55,.18);
+transition:.25s;
+}
+
+.achievement:hover{
+transform:translateY(-4px);
+box-shadow:
+0 0 16px rgba(212,175,55,.18);
+}
+
+/* ==========================
+CONFETTI CONTAINER
+========================== */
+
+#confetti-container{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:999;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:16px;
+animation:confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall{
+
+
+0%{
+    transform:
+    translateY(-50px)
+    rotate(0deg);
+    opacity:1;
+}
+
+100%{
+    transform:
+    translateY(110vh)
+    rotate(720deg);
+    opacity:0;
+}
+
+
+}
+/* =====================================
+STYLE.CSS PART 3
+BIRD COUNCIL + REVEAL + LETTER
+===================================== */
+
+/* ==========================
+BIRD COUNCIL
+========================== */
+
+.bird-container{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+margin:30px 0;
+flex-wrap:wrap;
+}
+
+.bird-image{
+width:220px;
+max-width:100%;
+border-radius:20px;
+border:2px solid rgba(212,175,55,.25);
+box-shadow:
+0 0 20px rgba(212,175,55,.12);
+transition:.3s;
+}
+
+.bird-image:hover{
+transform:
+translateY(-8px)
+scale(1.03);
+}
+
+.bird-verdict{
+margin-top:20px;
+line-height:2;
+font-size:1.08rem;
+}
+
+.bird-verdict p{
+margin-bottom:15px;
+}
+
+/* ==========================
+MAE REVEAL
+========================== */
+
+.reveal-box{
+margin-top:20px;
+}
+
+.reveal-box p{
+margin:18px 0;
+font-size:1.1rem;
+}
+
+.mae-reveal{
+font-family:'Cinzel',serif;
+font-size:3.5rem;
+color:var(--gold);
+margin:30px 0;
+text-shadow:
+0 0 20px rgba(212,175,55,.3);
+animation:glowMae 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowMae{
+
+
+from{
+    transform:scale(1);
+    text-shadow:
+    0 0 10px rgba(212,175,55,.2);
+}
+
+to{
+    transform:scale(1.03);
+    text-shadow:
+    0 0 28px rgba(212,175,55,.5);
+}
+
+
+}
+
+/* ==========================
+LETTER PAGE
+========================== */
+
+.letter-card{
+max-height:85vh;
+overflow-y:auto;
+}
+
+.letter{
+margin-top:30px;
+text-align:left;
+line-height:2;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.letter p{
+margin-bottom:18px;
+}
+
+.signature{
+margin-top:40px;
+text-align:center;
+font-weight:600;
+color:var(--gold-light);
+}
+
+/* ==========================
+ENDING PAGE
+========================== */
+
+.ending{
+text-align:center;
+animation:endingFade 2s ease;
+}
+
+.ending h1{
+font-family:'Cinzel',serif;
+color:var(--gold);
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.ending h2{
+color:white;
+font-size:1.5rem;
+letter-spacing:2px;
+}
+
+@keyframes endingFade{
+
+
+from{
+    opacity:0;
+    transform:translateY(30px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+}
+
+/* ==========================
+STARRY ENDING EFFECT
+========================== */
+
+#page9{
+background:
+radial-gradient(
+circle at center,
+#112b1f 0%,
+#07110d 50%,
+#000000 100%);
+}
+
+#page9::before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+radial-gradient(
+rgba(255,255,255,.9) 1px,
+transparent 1px);
+background-size:80px 80px;
+opacity:.3;
+animation:starDrift 30s linear infinite;
+}
+
+@keyframes starDrift{
+
+from{
+    transform:translateY(0);
+}
+
+to{
+    transform:translateY(-120px);
+}
+
+
+}
+
+/* ==========================
+SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:#07110d;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--gold);
+border-radius:999px;
+}
+
+/* ==========================
+RESPONSIVE DESIGN
+========================== */
+
+@media (max-width:900px){
+
+
+.main-title{
+    font-size:2.8rem;
+}
+
+.mae-reveal{
+    font-size:2.4rem;
+}
+
+.gift-grid{
+    grid-template-columns:
+    repeat(2,1fr);
+}
+
+
+}
+
+@media (max-width:600px){
+
+
+.glass-card{
+    padding:25px;
+}
+
+.main-title{
+    font-size:2.2rem;
+}
+
+h2{
+    font-size:1.5rem;
+}
+
+.gift{
+    font-size:3rem;
+}
+
+.bird-image{
+    width:170px;
+}
+
+.ending h1{
+    font-size:2rem;
+}
+
+.ending h2{
+    font-size:1.1rem;
+}
+
+.cake{
+    transform:scale(.85);
+}
+
+
+}
+
+@media (max-height:700px){
+
+
+.glass-card{
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+
+}

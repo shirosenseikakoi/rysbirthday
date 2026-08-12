@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Protocol • Ry Edition</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop> <source src="music/birthday-theme.mp3" type="audio/mpeg"> </audio>
+
+<div id="particles"></div>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<div class="glass-card">
+
+<h1 class="main-title"> Birthday Protocol </h1>
+
+<p class="subtitle"> Ry Edition </p>
+
+<div class="protocol">
+
+<p>Accessing Birthday Protocol...</p>
+
+<p>Verifying Human...</p>
+
+<p>Verifying Age...</p>
+
+<p>Verifying Ability To Survive Another Year...</p>
+
+<p class="success">✅ Passed</p>
+
+</div>
+
+<button class="luxury-btn" onclick="startExperience()"> Begin the Investigation </button>
+
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div class="glass-card">
+
+<h2> Security Question #1 </h2>
+
+<p class="question"> Are you officially older today? </p>
+
+<div class="choice-area">
+
+<button class="luxury-btn" onclick="questionTwo()">
+Yes
+</button>
+
+<button class="luxury-btn" onclick="questionTwo()">
+Unfortunately Yes
+</button>
+
+</div>
+
+<div id="question2" class="hidden">
+
+<h2> Security Question #2 </h2>
+
+<p class="question"> How handsome do you think you are today? </p>
+
+<div class="choice-area">
+
+<button class="luxury-btn" onclick="finishQuestions()">
+Very
+</button>
+
+<button class="luxury-btn" onclick="finishQuestions()">
+Extremely
+</button>
+
+<button class="luxury-btn" onclick="finishQuestions()">
+The website cannot handle this level of confidence
+</button>
+
+</div>
+
+</div>
+
+<p id="questionResponse"></p>
+
+</div>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+<div class="glass-card">
+
+<h2> Gift Investigation </h2>
+
+<p> One box contains your birthday cake. The others contain varying levels of disappointment. </p>
+
+<div class="gift-grid">
+
+<div class="gift" onclick="openGift(0,this)"> 🎁 </div>
+
+<div class="gift" onclick="openGift(1,this)"> 🎁 </div>
+
+<div class="gift" onclick="openGift(2,this)"> 🎁 </div>
+
+<div class="gift" onclick="openGift(3,this)"> 🎁 </div>
+
+<div class="gift" onclick="openGift(4,this)"> 🎁 </div>
+
+<div class="gift" onclick="openGift(5,this)"> 🎁 </div>
+
+</div>
+
+<div id="giftResult"></div>
+
+</div>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="glass-card">
+
+<h2> The Candle Ceremony </h2>
+
+<p> Age Detected: 28 </p>
+
+<p class="warning"> System Warning: Warranty has expired. </p>
+
+<div class="cake">
+
+<div class="candles">
+
+<div class="candle"> <div class="flame"></div> </div>
+
+<div class="candle"> <div class="flame"></div> </div>
+
+<div class="candle"> <div class="flame"></div> </div>
+
+</div>
+
+<div class="cake-body"></div>
+
+</div>
+
+<p class="mic-text"> This ceremony requires actual blowing. </p>
+
+<p class="mic-text"> No shortcuts. </p>
+
+<button class="luxury-btn" onclick="startMic()">
+Begin Candle Ceremony
+</button>
+
+<p id="micStatus"> Waiting for microphone... </p>
+
+</div>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+<div class="glass-card">
+
+<h2> Achievement Hall </h2>
+
+<div class="achievement"> 🏆 Survived Another Year </div>
+
+<div class="achievement"> 🏆 Professional Birthday Boy </div>
+
+<div class="achievement"> 🏆 Master Of Existing </div>
+
+<div class="achievement"> 🏆 Certified Awesome Human </div>
+
+<button class="luxury-btn" onclick="nextPage(6)">
+Continue
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+
+<div class="glass-card">
+
+<h2> Official Bird Council </h2>
+
+<p> Your birthday application has been reviewed. </p>
+
+<div class="bird-container">
+
+<img src="assets/parrot.gif" class="bird-image">
+
+<img src="assets/cockatiel.gif" class="bird-image">
+
+</div>
+
+<div class="bird-verdict">
+
+<p> 🦜 Parrot Judge: Acceptable. </p>
+
+<p> 🐦 Cockatiel Judge: Needs more snacks. </p>
+
+<p> 🦜 Final Verdict: APPROVED FOR BIRTHDAY PRIVILEGES. </p>
+
+</div>
+
+<button class="luxury-btn" onclick="nextPage(7)">
+Accept Verdict
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page" id="page7">
+
+<div class="glass-card">
+
+<h2> Before You Continue... </h2>
+
+<div class="reveal-box">
+
+<p> You know me as Sol. </p>
+
+<p> But that's only my screen name. </p>
+
+<p> There's something I never told you. </p>
+
+<h1 class="mae-reveal"> My real name is Mae. </h1>
+
+<p> Surprise. </p>
+
+</div>
+
+<button class="luxury-btn" onclick="nextPage(8)">
+Continue
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 8 -->
+
+<section class="page" id="page8">
+
+<div class="glass-card letter-card">
+
+<h1> Happy Birthday, Ry </h1>
+
+<div class="letter">
+
+<p> Dear Ry, </p>
+
+<p> I could have simply sent you a birthday message. </p>
+
+<p> But honestly, that didn't feel like enough. </p>
+
+<p> So I spent time making this little experience instead. </p>
+
+<p> Maybe it's silly. Maybe it's over the top. </p>
+
+<p> But I wanted it to make you smile. </p>
+
+<p> Thank you for being someone I genuinely enjoy talking to. </p>
+
+<p> Thank you for the conversations, the laughs, and the moments that made ordinary days feel a little brighter. </p>
+
+<p> Distance is a strange thing. </p>
+
+<p> Sometimes someone can be thousands of kilometers away and still become important. </p>
+
+<p> I hope your 28th year brings you happiness, good health, peace, success, and many reasons to smile. </p>
+
+<p> Happy Birthday, Ry. </p>
+
+<p> You are appreciated more than you know. </p>
+
+<p class="signature"> — Mae
+
+<br>
+
+(formerly known as Sol)
+
+</p>
+
+</div>
+
+<button class="luxury-btn" onclick="showEnding()">
+One Last Thing
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 9 -->
+
+<section class="page" id="page9">
+
+<div class="ending">
+
+<h1> Thank You For Being Part Of My Year </h1>
+
+<h2> Happy Birthday, Ry ✨ </h2>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body> </html>
